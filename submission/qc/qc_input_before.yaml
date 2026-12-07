@@ -1,0 +1,37 @@
+layers:
+- name: A_state_frames
+  sample_n: 1440
+  confirmed_errors: 0
+  critical_unresolved: 0
+- name: A_landmark_points
+  sample_n: 600
+  confirmed_errors: 142
+  critical_unresolved: 0
+- name: B_events
+  sample_n: 6
+  confirmed_errors: 1
+  critical_unresolved: 0
+permission_ok: true
+reference_ok: false
+guideline_ok: true
+coverage_ok: true
+review_complete: false
+notes:
+- 'Phạm vi gói lab: permission_ok=true theo RULES, ATTRIBUTION, README g03 và clips.csv;
+  không phát lại ảnh LaPa.'
+- sample_n là phạm vi đã kiểm kỹ thuật, chưa phải toàn mẫu được review hình ảnh; tỷ
+  lệ chỉ gồm lỗi đã xác nhận, không phải accuracy.
+- 'Landmark Before: 100 điểm group A + 40 group B = 140, cộng 2 điểm c1r ID 0/14 thiếu
+  reason mới được A xác nhận sửa = 142/600. Khóa (image_name, point_id) duy nhất,
+  không đếm trùng BAD_GROUP/MISSING_POINT_ID. C còn 16 điểm group chưa xác nhận.'
+- State dùng 6 thuộc tính state, không cộng 6 bất đồng event A/D. Hai flag biên event
+  c1 là một event lỗi, Before 1/6, After 0/5. C chưa xác nhận 6 state frame và 1 event
+  Before.
+- Reference phân xử đủ cho c1 overlap; chưa đủ toàn mẫu. reference_ok=false và review_complete=false.
+  qc.py xét thiếu reference trước ngưỡng >10%; Hold không phủ nhận mức lỗi Before
+  vượt ngưỡng batch.
+- C còn 24 frame phone false khi gaze unknown (20..43), 2 điểm c3 f00319 ID 12/13
+  thiếu reason và UID c3r. Không quy 24 frame thành 24 event, không tự thêm interval
+  true.
+- A đã sửa reason c1r ID 0/14=pose, B sửa UID c2r=g03-c2r-drv; đã đối chiếu export
+  mới. Không ký reviewer; C/D chưa xác nhận CVAT.

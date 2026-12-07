@@ -1,0 +1,2 @@
+# Submission inventories and generated CSV/HTML must survive checkout byte-for-byte.
+/submission/** -text whitespace=trailing-space,space-before-tab,cr-at-eol

@@ -1,0 +1,3 @@
+stage,clip_id,task_frames,frame_n,gaze,phone_event,expected,review_reason,can_review,evidence,status
+before,g03-c3,20..43,24,unknown,false,unknown,blur,true,states.csv + expected_event_attr; XML/CSV hashes checked,pending_C
+after,g03-c3,20..43,24,unknown,false,unknown,blur,true,states.csv + expected_event_attr; XML/CSV hashes checked,pending_C

@@ -1,0 +1,13 @@
+stage,kind,clip_id,image_name,point_id,actual,expected,status
+before,nonvisible_without_reason,g03-c1r,g03-c1r_lapa_8604096936_0.jpg,0,occluded;visibility_reason=none,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,confirmed_A_fixed_in_after
+before,nonvisible_without_reason,g03-c1r,g03-c1r_lapa_8604096936_0.jpg,14,occluded;visibility_reason=none,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,confirmed_A_fixed_in_after
+before,nonvisible_without_reason,g03-c3,g03-c3_f00319.png,13,occluded;visibility_reason=none,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,pending_owner
+before,nonvisible_without_reason,g03-c3,g03-c3_f00319.png,12,occluded;visibility_reason=none,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,pending_owner
+before,face_uid_contract,g03-c2r,g03-c2r_lapa_11895262983_1.jpg,,g03-c2-drv,g03-c2r-drv,confirmed_B_fixed_in_after
+before,face_uid_contract,g03-c3r,g03-c3r_lapa_6590115311_3.jpg,,g03-c3-drv,g03-c3r-drv,pending_owner
+after,nonvisible_without_reason,g03-c1r,g03-c1r_lapa_8604096936_0.jpg,14,occluded;visibility_reason=pose,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,fixed_A_verified
+after,nonvisible_without_reason,g03-c1r,g03-c1r_lapa_8604096936_0.jpg,0,occluded;visibility_reason=pose,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,fixed_A_verified
+after,nonvisible_without_reason,g03-c3,g03-c3_f00319.png,12,occluded;visibility_reason=none,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,pending_owner
+after,nonvisible_without_reason,g03-c3,g03-c3_f00319.png,13,occluded;visibility_reason=none,non-visible cần visibility_reason khác none theo STUDENT_LAB 4.3,pending_owner
+after,face_uid_contract,g03-c2r,g03-c2r_lapa_11895262983_1.jpg,,g03-c2r-drv,g03-c2r-drv,fixed_B_verified
+after,face_uid_contract,g03-c3r,g03-c3r_lapa_6590115311_3.jpg,,g03-c3-drv,g03-c3r-drv,pending_owner

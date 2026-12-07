@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-08",
+  "scope": "NHOM47 L2 g03 checkpoint, not final; no CVAT writes or gold access",
+  "zip_count": 14,
+  "source_zip_files_unchanged": true,
+  "public_zip_crc_annotation_only_identity_metadata": "pass",
+  "public_metadata_changes": "Only task/job navigation IDs and segment URLs cleared; video Job20 retained for required mapping. zip_provenance.csv contains source and packaged SHA256.",
+  "annotation_equality": "All XML bytes outside allowed metadata interiors equal; independent XML tree comparison; all 5 normalized annotation tables per stage equal excluding task_id and source_export_sha256 provenance only.",
+  "schema_manifest_coverage": "pass; required columns preserved, clips.csv unchanged, no local task IDs, Job20 mapping fails closed if omitted",
+  "counts": {
+    "before": {
+      "units_checked": {
+        "clips": 3,
+        "state_frames": 1440,
+        "state_frames_visible": 1429,
+        "state_frames_unknown_any": 30,
+        "events": 6,
+        "events_confirmed": 3,
+        "events_pending": 2,
+        "landmark_images": 12,
+        "landmark_faces": 12,
+        "landmark_points": 600
+      },
+      "flags_total": 24,
+      "by_severity": {
+        "blocker": 0,
+        "error": 16,
+        "review": 8
+      }
+    },
+    "after": {
+      "units_checked": {
+        "clips": 3,
+        "state_frames": 1440,
+        "state_frames_visible": 1429,
+        "state_frames_unknown_any": 30,
+        "events": 5,
+        "events_confirmed": 3,
+        "events_pending": 2,
+        "landmark_images": 12,
+        "landmark_faces": 12,
+        "landmark_points": 600
+      },
+      "flags_total": 4,
+      "by_severity": {
+        "blocker": 0,
+        "error": 0,
+        "review": 4
+      }
+    }
+  },
+  "replay": "pass: packaged 14 ZIPs -> normalize/check/compare/qc; 5 After CSVs, Before/After CSV+JSON+HTML byte identical, normalized report/agreement equal after canonicalizing 4 public path fields",
+  "qc_form": {
+    "pass_technical": 20,
+    "fail_technical": 2,
+    "pending": 32,
+    "reviewer_or_timestamp_fabricated": false
+  },
+  "review_log": {
+    "unresolved": 10,
+    "fixed": 11,
+    "false_positive": 4
+  },
+  "confirmed_before_landmarks": {
+    "group": 140,
+    "reason_c1r": 2,
+    "total_unique_points": 142,
+    "denominator": 600
+  },
+  "security": "pass: allowlisted text/annotation files; XML and ZIP headers/HTML scanned; no personal identity/credentials/media/private paths/local task IDs. Public fork identifier and necessary Job20 mapping explicitly retained.",
+  "preservation": {
+    "checked_files": 79,
+    "source_exports_backups_toolkit_config_manifest": "unchanged",
+    "existing_rehearsal_log_WIP": "unchanged, not staged"
+  },
+  "tests": {
+    "preflight": "24 checks, 0 FAIL, 0 WARN",
+    "pytest": "124 passed, 1 skipped (live)",
+    "offline_rehearsal": "PASS, fixture only",
+    "sanitizer": "14 ZIP clean, need_cleanup=0, errors=0"
+  }
+}

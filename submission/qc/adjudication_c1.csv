@@ -1,0 +1,7 @@
+clip_id,task_frame,eye_left,eye_right,eye,review_reason,can_review,reference_A,overlap_D,expected_event,adjudicated_reference,confirmation
+g03-c1,188,closed,open,unknown,asymmetric,true,unknown,false,unknown,unknown,D xác nhận qua người dùng; giữ nguyên overlap
+g03-c1,189,closed,open,unknown,asymmetric,true,unknown,false,unknown,unknown,D xác nhận qua người dùng; giữ nguyên overlap
+g03-c1,190,closed,open,unknown,asymmetric,true,unknown,false,unknown,unknown,D xác nhận qua người dùng; giữ nguyên overlap
+g03-c1,191,closed,open,unknown,asymmetric,true,unknown,false,unknown,unknown,D xác nhận qua người dùng; giữ nguyên overlap
+g03-c1,192,closed,open,unknown,asymmetric,true,unknown,false,unknown,unknown,D xác nhận qua người dùng; giữ nguyên overlap
+g03-c1,193,closed,open,unknown,asymmetric,true,unknown,false,unknown,unknown,D xác nhận qua người dùng; giữ nguyên overlap

@@ -1,0 +1,4 @@
+clip_id,image_name,point_id,field,previous,current,visibility,technical_status,confirmation_source,evidence_ref
+g03-c1r,g03-c1r_lapa_8604096936_0.jpg,0,visibility_reason,none (previous QC evidence),pose,occluded,verified_from_cleaned_zip_and_fresh_normalize,Người dùng xác nhận A sửa/Save/export; không giả lập kiểm ảnh hoặc ký reviewer,normalized/landmarks.csv; ID 0
+g03-c1r,g03-c1r_lapa_8604096936_0.jpg,14,visibility_reason,none (previous QC evidence),pose,occluded,verified_from_cleaned_zip_and_fresh_normalize,Người dùng xác nhận A sửa/Save/export; không giả lập kiểm ảnh hoặc ký reviewer,normalized/landmarks.csv; ID 14
+g03-c2r,g03-c2r_lapa_11895262983_1.jpg,,face_uid,g03-c2-drv (previous QC evidence),g03-c2r-drv,,verified_from_cleaned_zip_and_fresh_normalize,Người dùng xác nhận B sửa UID; không mở rộng sang đúng mặt/visibility hoặc toàn phiếu,normalized/faces.csv
