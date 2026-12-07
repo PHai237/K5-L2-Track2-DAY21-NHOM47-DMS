@@ -196,3 +196,124 @@ review_log statuses, one root cause → several flags, link caveat) and ends wit
 at in CVAT, usual fix) for the rules present. Every rule in `RULES` has help text (unit test). Rendered from
 `demo rehearse --mode offline` and checked in headless Chrome; samples in `examples/demo_offline/report_*.html`.
 Tests: 81 passed, 1 skipped; demo rehearse offline PASS.
+
+## Kiểm script làm sạch ZIP local — 07/12/2026
+
+Windows PowerShell, Python 3.11.9 trong `.venv`. Chỉ thêm script độc lập và test, không sửa mã toolkit.
+
+| Lệnh / kiểm tra | Kết quả |
+|---|---|
+| `python -m pytest -q tests/test_sanitize_exports.py` | 35 passed. ZIP/XML giả lập trong thư mục tạm: byte annotation giữ nguyên, CRC, Unicode, metadata lồng nhau, ZIP có tệp ngoài phạm vi, XML/ZIP hỏng, backup được gitignore, dry-run, apply lặp lại, lỗi ghi và giữ review log. |
+| `python -m pytest -q` | Lượt mặc định Windows: 112 passed, 7 skipped, 1 failed ở test có sẵn `test_report_html_escapes` vì `read_text()` dùng cp1252 để đọc HTML UTF-8. Không sửa toolkit/test gốc. Chạy lại với `$env:PYTHONUTF8 = '1'`: **113 passed, 7 skipped**. |
+| `python -m dms_lab preflight --cvat off` | 24 checks, 0 FAIL, 2 WARN: chưa có ffmpeg/ffprobe trong PATH. |
+| `python -m dms_lab demo rehearse --mode offline` | PASS; chỉ chứng minh pipeline trên fixture offline. Giữ nguyên từng byte của `demo/REHEARSAL_LOG.md` vốn đã có thay đổi trước lượt này; kết quả mới nằm trong `demo/runs/` được gitignore. |
+| `python scripts/sanitize_exports.py` | Dry-run toàn bộ ZIP hiện có: before 2/6, after 2/6, overlap chưa có (0/2). Cả 4 ZIP cần làm sạch metadata, CRC hợp lệ, mô phỏng làm sạch giữ nguyên toàn bộ byte XML ngoài nội dung owner/assignee trong meta. Không có lỗi ZIP/tệp ngoài phạm vi. |
+| Kiểm sau dry-run | SHA256 và mtime của cả 4 ZIP giữ nguyên; review log hiện có giữ nguyên. Không chạy apply trên ZIP thật, không gọi CVAT, không commit/push. |
+
+Backup khi người dùng chạy `--apply`: `.local/sanitize_exports/backups/`, nằm ngoài `submission/` và có quy tắc gitignore riêng. Script kiểm tra gitignore trước khi ghi, sao lưu và kiểm CRC/byte của bản gốc, kiểm ZIP đầu ra rồi thay ZIP qua atomic replace. Tên ZIP ở exports giữ nguyên; ZIP lỗi hoặc có tệp ngoài annotation bị chặn, không tự xóa nội dung. Terminal chỉ hiện mã lượt, số thứ tự ZIP, số lượng và mã lỗi, không hiện tên tài khoản/email/tên ZIP.
+
+Sau khi làm sạch, SHA256 ZIP đổi: chạy lại normalize, check và compare từ đúng ZIP đã làm sạch vào thư mục đầu ra mới. Không ghi đè review log; reviewer cần đối chiếu lại bằng chứng. Lượt này chưa chạy các bước đó vì ZIP thật mới được dry-run. Không chạy diễn tập live vì chưa được yêu cầu.
+
+## Tổng hợp QC nhóm 47, L2, g03 — 07/12/2026
+
+Windows, Python 3.11.9 trong `.venv`, chế độ UTF-8. Đây là lượt tổng hợp tiếp theo sau khi nhóm đã gom đủ ZIP và tự làm sạch metadata. Không sửa ZIP hoặc mã toolkit. Snapshot QC trước tổng hợp được giữ local ở `work/qc_finalize_20261207/original_qc/`; hai log c1 được chép nguyên byte vào `submission/qc/evidence/`.
+
+| Kiểm tra / lệnh | Kết quả thực chạy |
+|---|---|
+| `python scripts/sanitize_exports.py` | Dry-run: Before 6/6, After 6/6, overlap 2/2; 14 ZIP CLEAN, need_cleanup=0, errors=0. CRC hợp lệ, chỉ có annotation XML, không có media. |
+| `python -m dms_lab normalize`, `check`, `compare --intersect` từ `exports/` | Đầu ra mới trong `work/qc_finalize_20261207/`: 5 CSV từng lượt và 3 báo cáo từng lượt khớp byte với bản cũ. Normalization report chỉ khác `manifest_dir` tương đối/tuyệt đối. Before 24 flag (0 blocker, 16 error, 8 review); After 4 (0/0/4); overlap 1 review. |
+| Tái lập từ chính `submission/exports/`, dùng `--manifest submission/manifest` | Đạt với 14 ZIP giữ nguyên SHA256. Job 20 c3 được ánh xạ từ assignments.csv, không đổi XML/toolkit. CSV và báo cáo khớp byte; normalization report chỉ khác đường dẫn `config` và `manifest_dir`. Manifest/schema/input XML hashes khớp. |
+| Agreement tái lập | 6/480 frame bất đồng = 0.0125; 150/150 landmark trong dung sai, NME=0.0043355311954098525; event TP=1, FP=0, FN=0, F1=1.0, loại 1 pending mỗi phía. Không coi là accuracy. |
+| `python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml --out qc/qc_summary.json` | Hold cả Before và After. Mẫu số state 1440/1440, landmark 600/600, event 6/5. Tử số có xác nhận hiện có: Before 0/100/1, After 0/0/0. Đây là mức lỗi đã xác nhận tối thiểu, chưa phải kết quả review ảnh đầy đủ. |
+| Đối chiếu policy bằng `expected_event_attr` có sẵn | Phát hiện After c3 frame 20–43: gaze=unknown, phone_event=false, expected unknown; 24 frame, cũng tồn tại Before, không nằm trong 4 flag After. Ghi riêng ledger và B6 fail kỹ thuật; không sửa nhãn. |
+| Schema và bằng chứng QC | Review log 25 ID: 4 fixed c1 giữ nguyên mọi trường đã có, 4 false_positive theo xác nhận nhóm, 17 unresolved. QC form đúng 54 dòng: 18 pass kỹ thuật, 1 fail kỹ thuật B6, 35 để trống; không tự điền reviewer/timestamp. Không đếm trùng group/missing hoặc hai flag của một event c1. |
+| Kiểm nội dung bài nộp | 47 tệp thuộc allowlist nhãn/báo cáo; không ảnh, video, dữ liệu nguồn, .env, backup; không email/token literal trong text, owner/assignee trong XML đã rỗng. So hash xác nhận giữ nguyên exports, toolkit/config, manifest, báo cáo cũ và WIP rehearsal log. `submission/qc/integrity_audit.json` ghi kết quả. |
+| `python -X utf8 -m pytest -q` | **119 passed, 1 skipped**; test live bỏ qua. Không đổi test/toolkit gốc. |
+| `python -m dms_lab preflight --cvat off` | **24 checks, 0 FAIL, 0 WARN**. Lượt này FFmpeg/FFprobe đã có trong PATH. |
+| `python -m dms_lab demo rehearse --mode offline` | **PASS**; log WIP trước đó được giữ nguyên byte, kết quả mới trong `demo/runs/` được gitignore. Đây là demo fixture, không phải quyết định QC g03 hay kiểm CVAT live. |
+
+CVAT A 2.83.0 theo người dùng xác nhận đã kiểm preflight; đọc endpoint localhost trong lượt này không xác minh được phiên bản. B/C/D còn chờ xác nhận. Phạm vi/quyền dữ liệu chỉ kết luận theo RULES.md, ATTRIBUTION.md, README g03 và clips.csv của gói được cấp, không suy quyền ngoài lab. Danh sách cần người xử lý ở `submission/qc/pending_confirmations.md`. Chưa Release; không gọi API ghi CVAT, commit, push, tạo tag hoặc xác nhận nộp LMS.
+
+## Rà soát phần QC còn thiếu bằng chứng — 07/12/2026
+
+Lưu snapshot bằng chứng trước lượt này tại `work/qc_review_refinement_20261207/previous/`, ngoài submission và trong thư mục work được gitignore. Không bổ sung xác nhận con người thay B/C/D.
+
+| Kiểm tra | Kết quả thực chạy |
+|---|---|
+| 35 mục QC trước đó để trống | B7 c2/c3 đạt bằng đối chiếu XML hash, event provenance, 5 CSV normalize chạy lại, guideline/toolkit và version annotation. Hai A6 c1r/c3 fail kỹ thuật do thiếu reason; 31 mục còn trống đã tách phần kiểm được bằng công cụ khỏi phần cần ảnh/video/Save. Phiếu tổng cộng 20 pass kỹ thuật, 3 fail kỹ thuật, 31 trống; không điền reviewer/timestamp. |
+| Tách subcheck | `qc_form_checks.csv`: 47 subcheck kỹ thuật pass, 4 fail (2 thiếu reason, 2 UID khác mẫu) và 33 phần thủ công pending. Đây là các thành phần của 35 mục cũ và B7 c1 đối chứng, không cộng thành số mục phiếu hoặc số lỗi nhãn. Không có pass thủ công được tạo. |
+| Reason/UID đọc trực tiếp từ XML và normalized data | Cả Before/After có c1r ID 0/14 và c3 f00319 songmui ID 12/13 occluded nhưng reason=none; 4 điểm mỗi lượt. Hai UID real-image c2r/c3r thiếu r so với mẫu guideline. Metadata đã được kiểm khớp XML; giữ nguyên nhãn, không suy lý do che khuất hoặc gán sai người. |
+| Đếm group theo điểm | 12 ảnh × 50 điểm mỗi lượt, khóa `(image_name, point_id)` duy nhất. Before 50+50+36+4+16=156 điểm bị ảnh hưởng, After 0. Tập khóa khớp toàn bộ ledger cũ; chỉ 100 điểm có xác nhận A, 56 chờ B/C. Không cộng trùng BAD_GROUP/MISSING_POINT_ID; không cộng reason/UID vào lỗi group. |
+| Phone policy | C3 frame 20–43 inclusive: đúng 24 frame Before và 24 frame After, cùng tập frame. gaze=unknown, phone_event=false, reason=blur, can_review=true; expected_event_attr yêu cầu unknown. Không cộng thành 48 vị trí hoặc 24 event. |
+| Quyền dùng gói | clips.csv khớp source_id/license_id/permission_ref/allowed_purpose trong sources.yaml; đối chiếu RULES, SUBMISSION, README g03, ATTRIBUTION. Giữ permission_ok=true trong phạm vi lab; LaPa dùng học thuật/giảng dạy phi thương mại, không phát lại ảnh. Không suy quyền ngoài tài liệu hoặc giả lập lịch sử tuân thủ của nhóm. |
+| Tái lập / bảo toàn | Normalize lại ba lượt trong thư mục audit mới, 5 CSV/lượt khớp byte; input XML và manifest hashes khớp. Kiểm 53 tệp submission theo allowlist và privacy; 14 ZIP sạch, nguyên SHA256; toolkit/config, manifest, báo cáo, normalized data và review log/ledger cũ giữ nguyên. Snapshot trước chỉnh QC/report còn local. |
+| Chạy lại `dms_lab qc` | JSON trước/sau khớp summary đã có, cùng Hold; tử số xác nhận và mẫu số giữ nguyên. Chưa tăng numerator theo phát hiện kỹ thuật mới hoặc xác nhận chưa nhận được. |
+| `python -X utf8 -m pytest -q` | **119 passed, 1 skipped**. |
+| `python -m dms_lab preflight --cvat off` | **24 checks, 0 FAIL, 0 WARN**. |
+| `python -m dms_lab demo rehearse --mode offline` | **PASS**, chỉ fixture offline. Giữ nguyên từng byte WIP rehearsal log. Không chạy live. |
+
+`qc_form_audit.md`, `landmark_group_audit.csv`, `phone_policy_audit.csv`, `metadata_findings.csv`, `data_permission_audit.md` và `pending_confirmations.md` ghi kết quả/phần cần người. Đồng bộ QC/README/report trong submission, cập nhật `qc/submission_inventory.csv` với SHA256 của 53 tệp. Không sửa ZIP, toolkit, CVAT; không commit, push hoặc tạo tag.
+
+## Cập nhật theo xác nhận B/D
+
+Snapshot QC và tài liệu trước cập nhật được lưu local tại `work/qc_confirmations_BD_20261207/previous/`. Nguồn xác nhận là nội dung người dùng chuyển lại; không tự ghi reviewer hoặc thời gian quan sát.
+
+| Kiểm tra / cập nhật | Kết quả |
+|---|---|
+| Group của B | Kiểm lại Before: f00216 ID 14–49 là 36 điểm; LaPa c2r ID 10–13 là 4 điểm. XML After mỗi ảnh có đúng 1 face + 7 skeleton cùng group (2/4). 40 khóa điểm duy nhất đã có xác nhận B. |
+| Review Log | Chỉ 7 flag BAD_GROUP/MISSING_POINT_ID của B chuyển unresolved → fixed; 18 dòng còn lại giữ nguyên. Tổng 11 fixed, 4 false_positive, 10 unresolved thuộc C. C chỉ xác nhận 3 flag review After, không mở rộng sang Before/lỗi mới. |
+| Ledger / QC numerator | 40 dòng point đổi confirmation thành confirmed_B, không tạo thêm dòng hoặc đếm trùng missing với group. Landmark Before 100 A + 40 B = **140/600 = 23,3333%**; còn 16 điểm C chưa xác nhận. After **0/600** có xác nhận lỗi; không hiểu là đã review đủ hay accuracy 100%. State/event giữ nguyên. |
+| Phân xử D | `adjudication_c1.csv` đối chiếu 6 frame thật 188–193; closed/open → eye unknown/asymmetric thuộc UNOBSERVABLE → eyes_closed_event unknown. D xác nhận giữ reference A, overlap D=false không sửa. Agreement vẫn 6/480=0.0125. Không cộng bất đồng D vào lỗi state Before/After. |
+| QC Form | Kết quả toàn mục vẫn 20 pass kỹ thuật, 3 fail kỹ thuật, 31 trống. Thêm 3 subcheck có xác nhận phạm vi hẹp: group 8 object của B ở 2 ảnh và phân xử D. Không chuyển toàn A6/visibility hoặc toàn phiếu của B thành pass. Reviewer/timestamp giữ trống. |
+| Phiên bản / quyền | README: A=2.83.0; B=CVAT Community 2.74.1 theo xác nhận. C/D chưa xác nhận. Quyền dùng trong phạm vi bài lab được người dùng xác nhận đủ căn cứ, không mở rộng quyền ngoài tài liệu. |
+| `python -m dms_lab qc --input qc/qc_input_after.yaml --before qc/qc_input_before.yaml --out qc/qc_summary.json` | Hold cả hai lượt; reference_ok và review_complete tiếp tục false cho toàn bộ mẫu. JSON khớp tử số 140/600 và 0/600; không ép Release. |
+| Kiểm phạm vi B / toàn vẹn | Chạy checker trên work/after rồi đối chiếu phần c2/c2r: 0 flag, phù hợp thông tin B; không coi là đã đọc báo cáo riêng của B hoặc đã kiểm bằng mắt. 55 tệp submission theo allowlist, 14 ZIP sạch và nguyên SHA256; toolkit/config, manifest, normalized data, báo cáo, các ledger lỗi mới, c1 logs và agreement giữ nguyên. |
+| `python -X utf8 -m pytest -q` | **119 passed, 1 skipped**. |
+| `python -m dms_lab preflight --cvat off` | **24 checks, 0 FAIL, 0 WARN**. |
+| `python -m dms_lab demo rehearse --mode offline` | **PASS**; chỉ fixture offline, giữ nguyên byte WIP rehearsal log. Không chạy live. |
+
+`qc/confirmations.md` ghi nguồn/phạm vi; `qc/adjudication_c1.csv` ghi bằng chứng A/D; cập nhật đồng bộ QC/README/report và danh sách còn thiếu. Các lỗi visibility_reason, face_uid và phone_event vẫn chờ nhóm xử lý, chưa thay ZIP After, chưa chốt submission cuối. Không sửa CVAT/toolkit/ZIP; không commit, push hoặc tạo tag.
+
+## Khôi phục sanitize ZIP After mới — 08/12/2026
+
+Nhận bản After mới do nhóm thay: A sửa c1r ID 0/14 thành occluded/pose; B sửa UID c2r thành g03-c2r-drv. Đây là sửa nhãn do người gán thực hiện trước lượt này; công cụ chỉ làm sạch owner/assignee và kiểm dữ liệu, không sửa nhãn/CVAT. Snapshot hash và QC cũ tại `work/sanitize_recovery_20261208/`.
+
+| Kiểm tra | Kết quả thực chạy |
+|---|---|
+| Chẩn đoán lỗi apply cũ | Một ZIP After cần làm sạch; backup cùng SHA256 đã tồn tại, khớp byte và CRC. Chạy chẩn đoán với chặn replace thử đạt tới bước replace; lần apply thật trên script cũ sau đó thành công trước khi sửa code. Không tái hiện được lỗi cũ; thông báo chung không đủ xác định lỗi từng xảy ra ở backup, tempfile hay replace. Không quy nguyên nhân khi chưa có bằng chứng. |
+| Sửa script | Giữ nguyên layout backup theo đường dẫn ZIP + SHA256. Backup có sẵn được đọc/kiểm byte/CRC và dùng lại, không mở lại để ghi; bản ZIP cùng tên nhưng bytes mới vẫn có digest riêng. Thêm mã giai đoạn an toàn cho lỗi đường dẫn/ghi/đọc backup, tạo/ghi tempfile và replace. Không in ngoại lệ thô, email hoặc tên tài khoản; không xóa/ghi đè backup cũ. |
+| `python -X utf8 -m pytest -q tests/test_sanitize_exports.py` | **40 passed**, gồm 5 regression mới: 3 phiên bản ZIP cùng tên giữ đủ backup và idempotent; reuse backup không xin quyền ghi; xung đột path; lỗi replace có mã an toàn và retry; lỗi ghi backup không lộ metadata. |
+| Sanitize thực tế | Làm sạch đúng 1 ZIP Landmark After c1. Dry-run sau đó: **14 ZIP CLEAN, need_cleanup=0, errors=0**, CRC hợp lệ, chỉ annotation. So XML theo byte ngoài owner/assignee và so cây XML độc lập giữ toàn bộ task/labels/attribute/geometry/group/frame. |
+| Bảo toàn nguồn | Before, Overlap, exports/c1_final, normalized/report/review log cũ và toàn bộ submission giữ nguyên hash. Cả **17 backup gốc** vẫn tồn tại, nguyên bytes; không xóa backup. |
+| `exports/c1_final` / backup | 2 ZIP raw trong c1_final còn metadata cá nhân, được giữ local làm nguồn. Đã kiểm mọi tệp c1_final và backup đều gitignored, không có tệp tracked. Không copy sang submission hoặc đưa lên GitHub. |
+| Normalize/check mới | Đầu ra `work/sanitize_recovery_20261208/normalized/{before,after,overlap}` và `reports/{before,after,overlap}`. After: **1440 states, 600 landmarks, 12 faces, 5 events, 0 normalization issues; 4 review, 0 error, 0 blocker**. Issue ID vẫn là 4 review cũ. Before 24 flag (0/16/8), overlap 1 review. |
+| Compare mới | Agreement không đổi: 6/480 frame = 0.0125, 150/150 điểm trong dung sai, NME=0.0043355311954098525, event TP=1 FP=0 FN=0 F1=1.0. JSON mới ở thư mục audit; giữ nguyên qc/agreement.json cũ. |
+| Bằng chứng sửa A/B | `qc/fix_evidence_20261208.csv` xác nhận từ ZIP sạch/normalize mới: c1r ID 0 và 14 vẫn occluded, reason=pose; c2r UID đúng g03-c2r-drv. Chưa ký reviewer hay mở rộng sang toàn phiếu. C còn 2 điểm reason thiếu (ID 12/13 f00319), UID c3r và 24 frame phone_event; chờ bản cuối. |
+| `python -X utf8 -m pytest -q` | **124 passed, 1 skipped**. |
+| `python -m dms_lab preflight --cvat off` | **24 checks, 0 FAIL, 0 WARN**. |
+| `python -m dms_lab demo rehearse --mode offline` | **PASS**, chỉ fixture offline; giữ nguyên byte rehearsal log có WIP. Không chạy live. |
+
+`qc/recovery_20261208.md` và `qc/recovery_integrity_20261208.json` ghi phạm vi, SHA256 và các điểm còn chờ. Lượt này không tự hợp nhất lại các QC form/input/summary của phiên cũ; giữ chúng làm bằng chứng và ghi rõ không dùng làm kết luận mới cho After đã thay. Chưa đóng gói lại submission theo yêu cầu; không commit, push hoặc tạo tag.
+
+## Checkpoint NHOM47 — 08/12/2026
+
+Kiểm bằng Python 3.11.9 trên Windows, PYTHONUTF8=1; toolkit/config giữ nguyên. Đây là checkpoint, chưa chốt QC cuối. Các ghi nhận cũ ở trên mô tả phiên dữ liệu tại thời điểm chạy; kết quả dưới đây dùng ZIP After mới có reason của A và UID của B.
+
+| Kiểm tra thực chạy | Kết quả |
+|---|---|
+| `python -m dms_lab preflight --cvat off` | 24 checks, 0 FAIL, 0 WARN. |
+| `python -m pytest -q` | **124 passed, 1 skipped**; bỏ qua test live. Gồm 40 test sanitizer, với 5 regression về backup nhiều phiên bản/reuse/lỗi I/O an toàn. |
+| `python -m dms_lab demo rehearse --mode offline` | **PASS**, fixture offline; giữ nguyên byte rehearsal log có WIP. Không chạy live. |
+| `python scripts/sanitize_exports.py` | **14 ZIP sạch, need_cleanup=0, errors=0**, CRC hợp lệ, không media. Không ghi source ZIP. |
+| Normalize/check/compare mới từ nguồn hiện tại và public copies | After đủ 1440 states, 600 points, 12 faces, 5 events, 0 normalization issues; 4 review, 0 error/blocker. Before 24 flags (0/16/8). Không thay Before/Overlap hoặc toolkit. |
+| `python submission/reproduce.py --out <thu_muc_moi>` | **PASS**: inventory/SHA256, CRC/metadata 14 ZIP, 5 CSV After, báo cáo Before/After CSV/JSON/HTML, agreement và QC. Chỉ chuẩn hóa bốn đường dẫn provenance JSON khi so; không sửa dữ liệu annotation/metric. |
+| Mapping Job export c3 | Job20 → g03-c3 bằng assignments tối thiểu, đủ schema; bỏ assignments cho ra BAD_FRAME_MAP blocker. Task name/frame/labels không đổi. |
+| Privacy public copies | Lược task/job ID không cần thiết và URL segment ở metadata trên bản sao; giữ Job20 cần để tái lập. So byte ngoài các trường cho phép, cây XML độc lập và toàn bộ bảng annotation đều khớp nguồn; khác task_id/hash XML provenance đã giải thích. ZIP source/backups không đổi. |
+| QC / ledger | 140 điểm group Before (100 A + 40 B), thêm 2 reason c1r mới A xác nhận sửa = **142/600** điểm duy nhất. Không cộng trùng missing/group; state 0/1440, event 1/6 Before, After 0/1440, 0/600, 0/5. Tool quyết định **Hold/Hold** do reference scope gate được xét trước tỷ lệ >10%; review_complete=false. |
+| QC Form / review | 20 pass kỹ thuật, 2 fail, 32 chưa chốt; reviewer/thời gian trống. Review Log 11 fixed, 4 hợp lệ, 10 unresolved. C còn reason 2 điểm, UID c3r, phone_event 24 frame và xác nhận Before; reviewer còn kiểm ảnh/video, C/D thiếu CVAT. |
+| Agreement | Giữ 6/480 = 0.0125; 150/150 landmark trong dung sai, NME=0.0043355311954098525; event F1=1.0 (TP1/FP0/FN0). Không phải accuracy. |
+| Kiểm Git / nội dung | Đúng fork NHOM47, main; review nội dung public gồm ZIP/HTML, không metadata cá nhân, local task ID, media, credentials, backup hoặc đường dẫn riêng. data/work/reports/qc ngoài submission, exports/c1_final và .local đều local/ignored. Chỉ stage file cụ thể; không stage WIP demo. |
+
+Kiểm thêm Git tree chuẩn bị commit: `.gitattributes` giữ nguyên byte submission khi core.autocrlf=true. Xuất tree bằng git archive sang thư mục sạch rồi chạy reproduce.py: PASS; mọi byte submission khớp bản gốc. `git diff --check` và `git diff --cached --check` trên index kiểm thử đều đạt. Đây là kiểm tái lập trên Windows từ Git tree, không giả lập kết quả chạy Linux.
+
+`submission/qc/requirements_audit.md` đối chiếu yêu cầu và rubric, `pending_confirmations.md` ghi phần còn chờ. Không làm bonus, không tạo/cập nhật tag day21-submission, không sửa CVAT hay truy cập gold. Trạng thái push được đối chiếu riêng sau commit.
