@@ -172,7 +172,7 @@
     },
     {
       "source": "day21-g03-state-g03-c3.zip!annotations.xml",
-      "sha256": "838da2ebb4d5ce97b8b67496270b1ac8469c3619287937c9d59e774957b101e6",
+      "sha256": "48267e3ace53cfbcd9b3ed4ad706866af859ed7d2f37eecd2c559d4bcf0453ae",
       "kind": "video",
       "task_id": null,
       "job_id": 20,
@@ -186,7 +186,7 @@
   "counts": {
     "states": 1440,
     "events": 5,
-    "unknown": 8,
+    "unknown": 9,
     "landmarks": 600,
     "faces": 12
   },

@@ -1,6 +1,6 @@
 # Day 21 — NHOM47, L2, g03
 
-**Checkpoint, chưa phải bài nộp cuối.** QC Before/After: Hold. C chưa gửi bản sửa cuối; reviewer chưa hoàn tất phiếu. Không tạo tag `day21-submission` hoặc xác nhận nộp LMS ở checkpoint này.
+**Bộ chốt theo lựa chọn nhóm: State C mới + Landmark checkpoint.** QC Before/After vẫn Hold; reviewer chưa hoàn tất phiếu. Không khẳng định đã nộp LMS; nhóm thực hiện bước đó sau khi kiểm tag trên GitHub.
 
 ## Phân công và phiên bản
 
@@ -8,7 +8,7 @@
 |---|---|
 | A | Gán c1; kiểm, sửa group/biên event và reason c1r; data engineer, tổng hợp bài. |
 | B | Gán c2; xác nhận sửa group hai ảnh, kiểm 8 object/ảnh cùng group; sửa UID c2r; được phân công reviewer, chưa chốt toàn phiếu. |
-| C | Gán c3, gửi After sau thông báo lỗi; phụ trách báo cáo; xác nhận ba flag review After là nhãn đúng. Bản sửa cuối còn chờ. |
+| C | Gán c3, gửi After và State mới; phụ trách báo cáo. Landmark mới thiếu điểm không nhận, giữ checkpoint; ba quyết định môi/partial được mở lại. |
 | D | Gán độc lập c1-r2; xác nhận phân xử 188–193, giữ bản overlap độc lập. |
 
 Đóng góp theo thông tin nhóm cung cấp, không thay chữ ký reviewer. CVAT A **2.83.0**, B **Community 2.74.1**; C/D **chưa xác nhận**. Export XML **1.1** không phải phiên bản ứng dụng. Toolkit **dms_lab 1.1.0**, guideline **dms-lab-v1.1**, Python kiểm lại **3.11.9/Windows/UTF-8**. Toolkit/config giữ nguyên; nguồn toolkit trước checkpoint là commit `b5a03cf13103a3ca6f6b0ad95ea4824cacbbbe41`.
@@ -60,6 +60,14 @@ Các NOTE overlap không có c2/c3/LaPa là đúng phạm vi 3 anchor chung. Bef
 
 `qc/requirements_audit.md` đối chiếu SUBMISSION, quy trình §5 và rubric §7; `qc/pending_confirmations.md` là danh sách cần người. `normalized/` sinh từ đúng After public mới; `qc/before`, `qc/after` là report sinh lại. Review Log giữ quyết định c1, thêm xác nhận B/D và bằng chứng A/B mới riêng ở `qc/fix_evidence_20261208.csv`. Không coi flag biến mất là review xong. Bằng chứng cũ nguyên gốc và backup ZIP còn local ngoài Git; bản evidence public chỉ lược định danh/liên kết local và thay tên người bằng mã vai.
 
-Phiếu: **54 dòng = 20 pass kỹ thuật + 2 fail kỹ thuật + 32 chưa chốt**; reviewer/thời gian trống. Tách 87 subcheck: 49 kỹ thuật pass, 2 kỹ thuật fail, 33 chờ người, 3 xác nhận chủ nhãn phạm vi hẹp. Còn B6 c3 phone unknown và A6 c3 thiếu reason; UID c3r chưa đúng mẫu. Không suy 0 checker error thành nhãn chính xác hoặc Release.
+Phiếu: **54 dòng = 20 pass kỹ thuật + 1 fail kỹ thuật + 33 chưa chốt**; reviewer/thời gian trống. Tách 87 subcheck: 49 kỹ thuật pass, 2 kỹ thuật fail, 33 chờ người, 3 xác nhận chủ nhãn phạm vi hẹp. Phone C20–43 đã sửa; B6c3 còn partial cần video. A6c3 vẫn thiếu reason, UIDc3r chưa đúng mẫu do giữ Landmark checkpoint. Không suy 0 checker error thành nhãn chính xác hoặc Release.
 
 Before có **140 điểm group** (100 A + 40 B), nay cộng **2 điểm c1r thiếu reason được A xác nhận sửa** thành **142/600** điểm lỗi đã xác nhận, không trùng khóa; After 0/600 lỗi có xác nhận. `qc/counting.md` giải thích riêng từng tầng và thứ tự Hold trước Rework của qc.py. Agreement là đồng thuận, không phải accuracy. Không làm bonus, không truy cập gold, không sửa CVAT.
+
+## Bộ chốt sát hạn
+
+Nhóm chọn **State C mới + Landmark checkpoint**. State mới: frame21–29 (9frame) đổi phone false→unknown; frame20,30–43 (15frame) đổi gaze unknown→road, reason blur→none, can_review true→false và giữ phone=false. Hai keyframe explicit mới; frame44 không đổi. Hết24 mâu thuẫn policy, gaze road còn cần video; không tuyên bố review xong. Unknown.csv tăng8→9đoạn; vẫn1440 states/600 points/12 faces/5 events.
+
+Landmark C mới không nhận vì chỉ556/600 điểm và5 MISSING_POINT_ID. Dùng Landmark checkpoint đủđiểm theo lựa chọn người dùng; không lấy sửa trong ZIP bịloại để nói bảnnộp đãsửa. Các vấnđề mắt/môi/reason/UIDc3r vẫn ghi còn thiếu. Before/Overlap giữ nguyên. Xem qc/export_selection.md.
+
+Review Log:11 fixed,1 false_positive(c1),13 unresolved. Ba quyếtđịnh môi/partial C đã mởlại;24điểm mắt chưa chốt từng ID nên chưa cộng tửsố. Phiếu20 pass kỹ thuật/1 fail/33 chưa chốt, reviewer/time trống. A/B có xácnhận sửa/Save/export phạmvi cụthể, không suy reviewđầyđủ và không hỏi lại từng tiêu chí sát hạn. Checklist qc/review_AB_pending.csv chỉ là thamchiếu; phần thiếu ở qc/pending_confirmations.md.

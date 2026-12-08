@@ -4,25 +4,27 @@ Không tự chấm điểm; trạng thái dưới đây tách bằng chứng k�
 
 | Yêu cầu | Trạng thái / bằng chứng |
 |---|---|
-| SUBMISSION: tên fork/lớp/nhóm | PHai237/K5-L2-Track2-DAY21-NHOM47-DMS; branch main; checkpoint, chưa tag/LMS |
+| SUBMISSION: tên fork/lớp/nhóm | PHai237/K5-L2-Track2-DAY21-NHOM47-DMS; branch main; tag nộp day21-submission; nhóm thực hiện LMS |
 | Manifest/nguồn/quyền | clips giữ nguyên; frame_map giữ schema/mapping, task_id local trống; assignments tối thiểu Job20; ATTRIBUTION và data_permission_audit |
 | 6 Before + 6 After + 2 overlap | Đủ, annotations-only; CRC/metadata sạch; SHA256/provenance có inventory |
 | Coverage/schema | 1440 state, 12 face, 600 point; 50 ID/7 cụm mỗi ảnh After; 0 normalization blocker; schema hash/version trong report |
 | Normalize/check đúng ZIP | normalized toàn bộ After; qc/before và after đủ CSV/JSON/HTML; replayer kiểm từ chính bản public |
-| Review Log ≥3 có quyết định/bằng chứng | 25 issue ID; 11 fixed, 4 hợp lệ, 10 unresolved C; giữ quyết định c1; reason/UID mới có ledger riêng |
-| Phiếu A1–A8/B1–B7 | Đủ 54 dòng/đúng định nghĩa; 20 pass kỹ thuật, 2 fail, 32 chưa đủ căn cứ; chưa tự ký reviewer |
+| Review Log ≥3 có quyết định/bằng chứng | 25 issue ID; 11 fixed, 1 hợp lệ, 13 unresolved C; giữ quyết định c1; reason/UID mới có ledger riêng |
+| Phiếu A1–A8/B1–B7 | Đủ 54 dòng/đúng định nghĩa; 20 pass kỹ thuật, 1 fail, 33 chưa đủ căn cứ; chưa tự ký reviewer |
 | Agreement/độc lập/phân xử | c1-r2 độc lập giữ nguyên dữ liệu; 6/480 frame; 150/150 point; F1=1.0 trên 1 event; adjudication 6 dòng |
 | QC Summary riêng tầng | Input có căn cứ, nhóm điểm không đếm trùng missing; 140 group + 2 reason A = 142; tool ra Hold/Hold vì reference scope chưa đủ |
 | README/report/đóng góp | Lệnh CLI và replayer, phiên bản, 4 mã vai; report cô đọng cho phạm vi 1–2 trang, có ca khó/trước-sau/phân xử/hạn chế. Markdown không cố định số trang khi in |
-| STUDENT_LAB §5: xuất/kiểm/sửa/xuất lại/overlap | Có bằng chứng xuất và thay đổi nhãn; việc xem ảnh/Save/phiên cuối chỉ ghi phần có xác nhận. C chưa gửi bản cuối; reviewer chưa đủ |
+| STUDENT_LAB §5: xuất/kiểm/sửa/xuất lại/overlap | Có bằng chứng xuất và thay đổi nhãn; nhận State C mới, bỏ Landmark mới thiếu44điểm và giữ checkpoint theo lựa chọn nhóm. Reviewer chưa đủ |
 | §5.1 E1–E7 thực hành UI | Export chứng minh cấu trúc một số thao tác; không có căn cứ xác nhận từng thành viên đã thực hiện đủ UI exploration; không tự tạo log thao tác |
 | Rubric nguồn/trace 10 | Đã kiểm kỹ thuật/phạm vi quyền; không suy quyền thương mại hoặc phát lại media |
 | Rubric landmark 30 | Topology/ID/group After đạt kiểm kỹ thuật; C thiếu reason, UID còn sai mẫu; visibility/vị trí/ca khó cần người |
-| Rubric state/event 25 | Đủ coverage/enum; C còn phone unknown 24 frame và review Before; biên/thiếu-thừa thực cần xem video |
+| Rubric state/event 25 | Đủ coverage/enum; Phone metadata đã khớp bằng9unknown+15gaze road; gaze/video và review Before còn thiếu; biên/thiếu-thừa thực cần xem video |
 | Rubric QC 25 | Độc lập/phân xử/mẫu số có căn cứ; không coi flag biến mất hay agreement là accuracy; review chưa xong |
 | Rubric báo cáo/tái lập 10 | Có lệnh/phiên bản/toolkit/guideline/đóng góp; app CVAT C/D còn thiếu; không tự dự đoán điểm |
 | Bonus | Không làm/không yêu cầu điểm bonus |
 | An toàn Git | Chỉ công cụ/tests/gitignore/TEST_RESULTS và submission; không media/.env/raw/backup/local task ID; Job20 giữ tối thiểu để tái lập |
-| Bài nộp cuối | Chưa: C/reviewer cần hoàn tất; sau đó cập nhật ZIP/pipeline/inventory, chốt tag/LMS theo chỉ đạo riêng |
+| Bộ chốt | Dùng State C mới + Landmark checkpoint, QC Hold và hạn chế ghi rõ; pipeline/inventory sinh lại. Tag kiểm sau push; nhóm nộp LMS |
 
 BLOCKERS.md là trạng thái toolkit/demo upstream, không dùng việc demo resolved để xác nhận QC nhóm hoặc LIVE_READY. Không sửa toolkit, không truy cập gold hay liên hệ CVAT trong lượt checkpoint.
+
+Bộ chốt: State C mới + Landmark checkpoint; bỏ Landmark mới556 điểm. After đủ600 điểm/9đoạn unknown/4review/0error. Phone hếtmismatch bằng9unknown+15gaze road, còn cần video. Phiếu20pass kỹthuật/1fail/33chưa chốt. Không cộng44điểm thiếu của bản bị loại vào bản nộp.

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-08",
-  "scope": "NHOM47 L2 g03 checkpoint, not final; no CVAT writes or gold access",
+  "scope": "Final selected set: new C State + checkpoint Landmark, user-approved; no claim of completed manual QC or LMS submission",
   "zip_count": 14,
-  "source_zip_files_unchanged": true,
+  "source_zip_files_unchanged": "Before/Overlap unchanged; only C After State replaced from sanitized intake",
   "public_zip_crc_annotation_only_identity_metadata": "pass",
   "public_metadata_changes": "Only task/job navigation IDs and segment URLs cleared; video Job20 retained for required mapping. zip_provenance.csv contains source and packaged SHA256.",
   "annotation_equality": "All XML bytes outside allowed metadata interiors equal; independent XML tree comparison; all 5 normalized annotation tables per stage equal excluding task_id and source_export_sha256 provenance only.",
@@ -33,7 +33,7 @@
         "clips": 3,
         "state_frames": 1440,
         "state_frames_visible": 1429,
-        "state_frames_unknown_any": 30,
+        "state_frames_unknown_any": 15,
         "events": 5,
         "events_confirmed": 3,
         "events_pending": 2,
@@ -52,14 +52,14 @@
   "replay": "pass: packaged 14 ZIPs -> normalize/check/compare/qc; 5 After CSVs, Before/After CSV+JSON+HTML byte identical, normalized report/agreement equal after canonicalizing 4 public path fields",
   "qc_form": {
     "pass_technical": 20,
-    "fail_technical": 2,
-    "pending": 32,
+    "fail_technical": 1,
+    "pending": 33,
     "reviewer_or_timestamp_fabricated": false
   },
   "review_log": {
-    "unresolved": 10,
+    "unresolved": 13,
     "fixed": 11,
-    "false_positive": 4
+    "false_positive": 1
   },
   "confirmed_before_landmarks": {
     "group": 140,
@@ -78,5 +78,28 @@
     "pytest": "124 passed, 1 skipped (live)",
     "offline_rehearsal": "PASS, fixture only",
     "sanitizer": "14 ZIP clean, need_cleanup=0, errors=0"
+  },
+  "new_C_review": {
+    "phone_attribute_errors_per_stage": {
+      "before_confirmed_policy": 24,
+      "after_policy_mismatches": 0,
+      "after_gaze_road_frames_needing_video": 15
+    },
+    "phone_frame_denominator_c3": 480,
+    "visibility_candidate_points_unconfirmed": 24,
+    "reopened_review_decisions": 3,
+    "annotation_zip_changes": "C State only, phone24frames fixed; Landmark checkpoint retained",
+    "reviewer_signature_fabricated": false
+  },
+  "final_selection": {
+    "accepted_C_state": true,
+    "rejected_C_landmark_points": 556,
+    "rejected_missing_points": 44,
+    "retained_C_landmark": "checkpoint, 600 total points",
+    "phone_unknown_changes": 9,
+    "gaze_unknown_to_road_changes_pending_visual_review": 15,
+    "policy_mismatches_resolved": 24,
+    "frame44_unchanged": true,
+    "unknown_intervals_after": 9
   }
 }

@@ -317,3 +317,13 @@ Kiểm bằng Python 3.11.9 trên Windows, PYTHONUTF8=1; toolkit/config giữ ng
 Kiểm thêm Git tree chuẩn bị commit: `.gitattributes` giữ nguyên byte submission khi core.autocrlf=true. Xuất tree bằng git archive sang thư mục sạch rồi chạy reproduce.py: PASS; mọi byte submission khớp bản gốc. `git diff --check` và `git diff --cached --check` trên index kiểm thử đều đạt. Đây là kiểm tái lập trên Windows từ Git tree, không giả lập kết quả chạy Linux.
 
 `submission/qc/requirements_audit.md` đối chiếu yêu cầu và rubric, `pending_confirmations.md` ghi phần còn chờ. Không làm bonus, không tạo/cập nhật tag day21-submission, không sửa CVAT hay truy cập gold. Trạng thái push được đối chiếu riêng sau commit.
+
+## Chốt bộ ZIP được chọn sát hạn — 08/12/2026
+
+Người dùng chọn State C mới + Landmark checkpoint. Landmark mới thiếu44điểm (556/600,5MISSING_POINT_ID) đã bị loại và giữlocal, không tự sửaXML. Chỉ nhận State mới, Before/Overlap và toolkit/config/manifest không đổi.
+
+- State C mới:9frame21–29 phone false→unknown;15frame20,30–43 gaze unknown→road, reason blur→none, can_review true→false, giữphone=false. Hai keyframe explicit mới; frame44 không đổi. Hết24mismatch policy, gaze road vẫn cầnvideo, không giả review xong.
+- After:1440states,600points,12faces,5events,9đoạnunknown,0normalizationissue;4review,0error/blocker. ReviewLog11fixed/1hợp lệ/13unresolved. Phiếu20pass kỹ thuật/1fail/33chưa chốt, không thêm pass/chữ ký thayreviewer.
+- QC Hold/Hold; Before142/600point,0/1440state,1/6event; After0/600,0/1440,0/5. 24point mắt còn làứngviên, không cộng tửsố;9phone+15gaze thayđổi không suy thành15lỗi stateBefore hoặc24event.
+- Chạy thực tế:pytest **124passed,1skipped**; preflight **24checks,0FAIL,0WARN**; rehearsaloffline **PASS**, giữbyte WIP log. Sanitizer **14clean,need_cleanup=0,errors=0**. Reproduce bảnđónggói **PASS**:inventory/CRC/metadata/normalized/reportCSV+JSON+HTML/agreement/QC.
+- KiểmZIP/HTML và text public không thông tin cá nhân/credentials/privatepath/media; đốichiếuXML ngoài metadata cho phép và bảngannotation khớpnguồn. Backup/cácZIPbịloại giữ .local/ignored. Lỗi annotation,flagreview,mụcQC thiếu xácnhận được ghi riêng; không épRelease, không nộpLMS thaynhóm.

@@ -1,9 +1,10 @@
-# Xác nhận nhóm do người dùng chuyển lại
+# Xác nhận và phạm vi
 
-- A xác nhận kiểm/sửa c1: group hai ảnh và mốc event; bản After mới sửa reason=pose cho c1r ID 0/14, giữ occluded, đã Save/export. XML và normalized mới khớp.
-- B xác nhận sửa group f00216/c2r, cả 8 object/ảnh cùng group. Tác động Before 36+4=40 điểm, không đếm thêm MISSING_POINT_ID. After mới có UID c2r=g03-c2r-drv. B cho biết QC riêng c2 After 0 flag, kiểm gộp cũng không có flag c2/c2r; chưa có ký toàn phiếu.
-- D xác nhận c1 188–193: asymmetric → eye unknown thuộc UNOBSERVABLE → eyes_closed_event unknown trên reference; giữ A và overlap D=false. qc/adjudication_c1.csv đối chiếu đủ 6 frame.
-- C xác nhận đúng ba review After: partial 472–479, 12 moingoai và 8 moitrong occluded/mask ở f00319. Chưa xác nhận đủ lỗi Before hoặc gửi bản sửa cuối.
-- CVAT A 2.83.0, B Community 2.74.1; C/D chưa xác nhận. Quyền dùng trong phạm vi gói lab đủ căn cứ theo tài liệu, không suy quyền ngoài lab.
+- A xác nhận kiểm/sửa group hai ảnh c1 và biên event, Save/export. Bản After có c1r ID0/14 occluded/pose, đã đối chiếu. A đã xem video/4ảnh trong quá trình gán/kiểm/sửa nhưng không nhớ mức kiểm riêng từng tiêu chí; không suy thành review toàn phiếu.
+- B xác nhận group f00216/c2r, đủ8object/ảnh cùng group; sửa UIDc2r=g03-c2r-drv; Save/export After, QC kỹ thuật riêngc2=0flag. Chưa xác nhận review toàn video/4ảnh theo từng tiêu chí, không yêu cầu làm lại từ đầu.
+- D xác nhận188–193 giữ A eyes_closed_event=unknown theo asymmetric→eye unknown thuộc UNOBSERVABLE; giữ overlap D=false. Sáu dòng bằng chứng trong adjudication_c1.csv.
+- C xác nhận phone20–43 sai, frame44 đúng trường này. State mới hết24mismatch policy bằng9phone unknown và15gaze road; gaze road cần video, không suy làreviewxong. Người dùng chọn State mới+Landmark checkpoint. Vấn đề mắt ở cấp cụm chưa chốt24ID, không cộng24lỗi điểm. Ba xác nhận môi/partial cũ đã mở lại, không giả đã sửa.
+- C báo group/missing/eye aggregate hết flag; đối chiếu kỹ thuật đúng, chưa đủ tự ký các quyết định Before. Landmark mới thiếu44điểm đã bị loại, không dùng kết quả của nó làm bằng chứng sửa nhãn bản nộp.
+- CVAT A2.83.0, BCommunity2.74.1; C/D chưa xác nhận. Quyền dùng gói trong lab đủ căn cứ theo tài liệu, không suy quyền phát lại media/thương mại.
 
-Không có biên bản review riêng; nhóm trao đổi qua tin nhắn theo lời người dùng. Không gán reviewer/thời gian quan sát hoặc giả lập việc kiểm hình ảnh. Backup và bằng chứng cũ giữ local; chỉ công bố bằng chứng nhãn và mã vai.
+Xác nhận do người dùng chuyển lại, không có biên bản review riêng. Không tự điền pass/chữ ký/thời gian. Không hỏi lại từng tiêu chí sát hạn; mục thiếu căn cứ giữ chưa chốt và ghi hạn chế.

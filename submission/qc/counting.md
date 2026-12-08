@@ -1,25 +1,19 @@
-# Đơn vị và tử số QC
+# Cách đếm và giới hạn
 
-Mẫu kiểm kỹ thuật Before/After: 1440 state frames; 600 landmark points; 6/5 event intervals xuất ra, kể cả pending/review. Không cộng mẫu số khác tầng; event cohort thay đổi vì một ứng viên bị loại. Chưa review toàn bộ ảnh/video nên các tỷ lệ là số lỗi có xác nhận trên phạm vi kỹ thuật, không phải accuracy hay tỷ lệ sau review đủ.
+Mẫu kiểm kỹ thuật riêng tầng: 1440 state frames, 600 landmark points, 6/5 event intervals Before/After. Không cộng các mẫu số; chưa review toàn bộ ảnh/video nên đây là mức lỗi có xác nhận trên phạm vi kiểm kỹ thuật, không phải accuracy.
 
-| Before landmark group | ID | Điểm | Xác nhận |
-|---|---|---:|---|
-| c1 f00081 | 0–49 | 50 | A |
-| c1 f00191 | 0–49 | 50 | A |
-| c2 f00216 | 14–49 | 36 | B |
-| c2r LaPa | 10–13 | 4 | B |
-| c3 f00319 | 14–29 | 16 | Chưa có C/reviewer |
+Before có 156 điểm ảnh hưởng group: c1 f00081 ID0–49=50, c1 f00191 ID0–49=50, c2 f00216 ID14–49=36, c2r ID10–13=4, c3 f00319 ID14–29=16. A xác nhận 100, B 40; C 16 chưa đủ xác nhận. After group=0. MISSING_POINT_ID là thiếu trong group face, điểm vẫn có trong ảnh; không cộng vào BAD_GROUP lần hai. Khóa (image_name, point_id) duy nhất.
 
-Group kỹ thuật Before = 156/600, trong đó **140 đã xác nhận**, còn 16 chờ. After group = 0. Điểm vẫn tồn tại trong ảnh; MISSING_POINT_ID là thiếu trong group face. Khóa `(image_name, point_id)` chỉ đếm một lần, không cộng BAD_GROUP và MISSING_POINT_ID. B xác nhận cả 8 object/ảnh, không phải 8 điểm lỗi hay 7 flag = 7 lỗi.
+A mới xác nhận sửa reason c1r ID0/14 từ occluded/none thành occluded/pose. Hai khóa khác 140 điểm group, nên Before **142/600=23.6667%** (140 group +2 reason). After 0/600 lỗi điểm có xác nhận còn tồn tại, không phải đúng 100%. UID c2r/c3r là metadata face, không quy thành50 điểm lỗi. Giữ Landmark checkpoint nên C còn reason ID12/13, UID c3r và visibility chưa chốt. 24 điểm mắt chỉ là ứng viên cấp cụm; môi20 điểm mở lại, chưa kết luận sai từng điểm.
 
-**Cập nhật reason:** A đã sửa/Save/export c1r ID 0/14 từ occluded/none sang occluded/pose, xác minh XML và normalize mới. Hai khóa này khác hoàn toàn 140 khóa group. Vì cùng là lỗi ở tầng landmark đã được chủ nhãn xác nhận sửa, tử số Before toàn tầng phải là **142/600 = 23.6667%**, không tiếp tục bỏ sót hai điểm reason. Số **140/600 = 23.3333%** vẫn đúng cho riêng lỗi group đã xác nhận. After 0/600 là lỗi đã xác nhận còn tồn tại, không phải 100% đúng. UID c2r sửa đúng mẫu nhưng là metadata face, không quy 50 điểm thành lỗi; C còn UID c3r và hai reason khác, để riêng chưa xác nhận.
+Ledger error_units.csv có166 đơn vị:158 point (156 group+2 reason A),6 state frame,2 event kỹ thuật. Xác nhận tách riêng khỏi đối chiếu kỹ thuật. State chỉ dùng eye_left,eye_right,eye,mouth,head,gaze. Sáu frame C174–178/193 chưa đủ xác nhận; tử số 0/1440. Không cộng6 bất đồng A/D thuộc event attribute vào state lỗi của Before/After.
 
-Ledger error_units.csv có 166 đơn vị: 158 điểm (156 group + 2 reason A), 6 frame state, 2 event kỹ thuật. Các lỗi mới của C ghi riêng metadata_findings/event_policy_checks, chưa thêm giả vào confirmed_errors. Mỗi khóa điểm trong ledger là duy nhất.
+Hai flag conflict/duration c1 cùng lỗi biên event479→466, chỉ1 event lỗi: Before1/6, After0/5. Event C125–139 dưới16frame chưa có xác nhận đầy đủ. Partial c1 hợp lệ, partial c3 mở lại; giữ pending, không tính positive trong F1, không tự tính lỗi.
 
-State chỉ dùng eye_left, eye_right, eye, mouth, head, gaze. Sáu frame C đổi eye tại 174–178/193 chưa xác nhận nên tử số 0/1440. Sáu bất đồng A/D chỉ khác event attribute, không cộng vào lỗi state của Before/After. Hai flag biên/conflict c1 là **một event lỗi**, Before 1/6, After 0/5; không đếm thêm 13 frame event thành lỗi state. Event C 125–139 đổi true→false chưa có xác nhận đầy đủ nên để riêng. Partial c1/c3 hợp lệ không là lỗi và không tính positive trong event F1.
+Before c3 20–43 có24/480 frame gaze unknown/phone false được C xác nhận sai policy. State mới:21–29(9frame) phone unknown;20,30–43(15frame) gaze road/phonefalse, reason none/can_reviewfalse. Hết24 mismatch policy, frame44 không đổi. Cần video để chốt gaze road, không suy15 state Before sai hoặc dựng24 event. Tầng event interval6/5 không đo đầy đủ thuộc tính unknown theo frame; ghi riêng giới hạn này, không báo accuracy.
 
-c3 20–43 gaze unknown/phone false là 24 frame ở từng lượt, cùng 24 vị trí, không phải 48 vị trí hoặc 24 event. Policy yêu cầu unknown, không dựng interval true mới. Event denominator 6/5 không bao phủ hết lỗi thuộc tính unknown; B6 fail và review_complete=false giữ hạn chế này rõ ràng.
+Landmark C mới thiếu44 điểm (8+16mắt,20môi), tổng556 và5missing, đã bị loại theo lựa chọn người dùng. Bản nộp dùng600 điểm Landmark checkpoint, nên không cộng44 lỗi bản bị loại vào tử số bản nộp. State C mới được nhận, Before/Overlap không thay.
 
-## Vì sao Before là Hold
+## Vì sao QC là Hold
 
-Theo dms_lab/qc.py, decide kiểm permission/reference/guideline, critical_unresolved và mẫu số rỗng trước; có gate thiếu thì trả Hold ngay. reference_ok=false vì phân xử c1 chưa đủ toàn mẫu; không cần hoặc truy cập gold để khắc phục, nhóm phải bổ sung review/phân xử đủ phạm vi. Sau các gate mới xét systemic hoặc rate >10% → Rework (batch), 5–10% → Rework (partial), rồi coverage/review_complete. Vì vậy Before Hold dù 140/600 group và 142/600 toàn tầng đều >10%; After Hold cùng gate, chưa được suy thành Release. Không thay gate chỉ để đạt quyết định mong muốn.
+decide trong dms_lab/qc.py xét permission/reference/guideline, critical_unresolved và mẫu số rỗng trước; thiếu gate thì trả Hold. reference_ok=false vì chỉ phân xử đủc1, chưa đủ toàn mẫu; không cần truy cập gold, không tự bật true. Sau đó mới xét systemic hoặc >10% → Rework(batch),5–10% → partial, rồi coverage/review_complete. Before Hold dù142/600 và1/6 vượt10%; After Hold cùng gate, review_complete=false. Không ép Release hoặc đổi gate để đạt quyết định mong muốn.
