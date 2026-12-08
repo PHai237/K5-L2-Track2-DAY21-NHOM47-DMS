@@ -27,15 +27,17 @@ notes:
   unknown;20,30–43(15frame)gaze road/phonefalse,reason none/can_reviewfalse. Hếtmismatch
   policy, 15frame gaze road đã được B xác nhận đúng; không suy15stateBefore sai, không
   cộng24event. Frame44 khôngđổi.
-- 24point mắt After là tập cần kiểm cấp cụm, chưa xác nhận từngID, chưa cộng vào tử
-  số. Môi20point và partial472–479 đã mở lại, chưa kết luận lỗi/hợp lệ; Landmark giữcheckpoint
-  nên reason12/13 vàUIDc3r chưa sửa.
+- B đã xác nhận partial472–479 hợp lệ; phần môi vẫn chưa chốt. CVAT C/D Community2.74.1.
 - 'reference_ok=false: phân xử chỉ đủc1, chưa đủ toànmẫu; review_complete=false. qc.py
   xét gate thiếureference trước tỷ lệ>10%, nên Hold. Không ép Release hoặc truy cập
   gold.'
 - A/B đã xác nhận sửa/Save/export phạm vi cụ thể, không xác nhận review toànphiếu.
-  Giữ reviewer/time trống. CVAT A2.83.0,BCommunity2.74.1,C/Dchưa xác nhận.
+  Giữ reviewer/time trống. CVAT A2.83.0,BCommunity2.74.1,C/D Community2.74.1 đã xác
+  nhận.
 - Người dùng xác nhận B đã xem đủ c3 frame20 và30–43 (15frame), gaze=road/phone_event=false
   đúng theo video. Phạm vi này đã chốt, không yêu cầu kiểm lại; không suy toàn phiếu
-  đã review. Không tự tăng tử số lỗi Before hoặc chuyển toàn B6 thành pass; partial
-  vẫn chưa chốt.
+  đã review. Không tự tăng tử số lỗi Before; B6c3 chốt theo hai xác nhận cụ thể của
+  B, không suy toàn phiếu đã review.
+- 'B xác nhận partial c3 hợp lệ và15frame gaze đúng; B6c3 chốt. C/D Community2.74.1.
+  Theo yêu cầu không xử lý thêm Before/Landmarkc3: giữ hạn chế và gate review/reference
+  false, không tăng/giảm tử số hoặc giả Release.'

@@ -73,7 +73,7 @@ g03-c3,B4,events_vs_supplied_states,technical,pass,"yawn: thiếu/thừa frame t
 g03-c3,B4,remaining_human_check,manual_or_confirmation,pending,Chỉ còn rà video tìm event bị bỏ sót/thừa do chính state gán sai; khớp state không phải accuracy.,true
 g03-c3,B5,same_type_overlap,technical,pass,2 interval trong events.csv; 0 cặp event cùng loại chồng nhau. Snapshot export khớp XML/normalized SHA256.,false
 g03-c3,B5,remaining_human_check,manual_or_confirmation,pending,Chỉ còn chủ clip/reviewer xác nhận Save/phiên nhãn cuối đúng ZIP; không yêu cầu kiểm lại overlap bằng tay.,true
-g03-c3,B7,export_and_annotation_version,technical,pass,State C mới + Landmark checkpoint: source XML/hash và output mới đối chiếu khớp. Phiên XML1.1/toolkit1.1.0/guideline v1.1 có trace; app CVAT C chưa xác nhận.,false
+g03-c3,B7,export_and_annotation_version,technical,pass,State C mới + Landmark checkpoint: source XML/hash và output mới đối chiếu khớp. Phiên XML1.1/toolkit1.1.0/guideline v1.1 có trace; app CVAT C Community2.74.1 đã được người dùng xác nhận.,false
 g03-c3r,A6,group_ids_schema_visibility,technical,pass,g03-c3r_lapa_6590115311_3.jpg: 50 ID/7 cụm/group=1; visibility={'visible': 50},false
 g03-c3r,A6,nonvisible_reason,technical,pass,Không có non-visible thiếu reason.,false
 g03-c3r,A6,remaining_human_check,manual_or_confirmation,pending,"Chỉ còn xác nhận visibility đúng theo ảnh; không cần kiểm lại số ID, group hoặc enum. c3 f00319: xác nhận cũ đã mở lại; cần xem ảnh môi.",true

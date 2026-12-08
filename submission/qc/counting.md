@@ -8,7 +8,7 @@ A mới xác nhận sửa reason c1r ID0/14 từ occluded/none thành occluded/p
 
 Ledger error_units.csv có166 đơn vị:158 point (156 group+2 reason A),6 state frame,2 event kỹ thuật. Xác nhận tách riêng khỏi đối chiếu kỹ thuật. State chỉ dùng eye_left,eye_right,eye,mouth,head,gaze. Sáu frame C174–178/193 chưa đủ xác nhận; tử số 0/1440. Không cộng6 bất đồng A/D thuộc event attribute vào state lỗi của Before/After.
 
-Hai flag conflict/duration c1 cùng lỗi biên event479→466, chỉ1 event lỗi: Before1/6, After0/5. Event C125–139 dưới16frame chưa có xác nhận đầy đủ. Partial c1 hợp lệ, partial c3 mở lại; giữ pending, không tính positive trong F1, không tự tính lỗi.
+Hai flag conflict/duration c1 cùng lỗi biên event479→466, chỉ1 event lỗi: Before1/6, After0/5. Event C125–139 dưới16frame chưa có xác nhận đầy đủ. Partial c1 và c3 đều hợp lệ theo xác nhận đã có; giữ pending và loại khỏi positive F1, không tính lỗi.
 
 Before c3 20–43 có24/480 frame gaze unknown/phone false được C xác nhận sai policy. State mới:21–29(9frame) phone unknown;20,30–43(15frame) gaze road/phonefalse, reason none/can_reviewfalse. Hết24 mismatch policy, frame44 không đổi. B đã kiểm đủ15frame gaze road và xác nhận đúng, không suy15 state Before sai hoặc dựng24 event. Tầng event interval6/5 không đo đầy đủ thuộc tính unknown theo frame; ghi riêng giới hạn này, không báo accuracy.
 

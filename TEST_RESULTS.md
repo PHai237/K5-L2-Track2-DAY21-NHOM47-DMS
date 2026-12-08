@@ -333,3 +333,9 @@ Người dùng chọn State C mới + Landmark checkpoint. Landmark mới thiế
 Người dùng xác nhận B đã kiểm đủ frame20 và30–43, gaze=road/phone=false đúng. Đã bỏ hạn chế yêu cầu kiểm lại15frame này trong README/report/form và ledger; scoped_review_confirmations.csv ghi mãB, không tự tạo ngày kiểm hoặc ký toànphiếu. Không đổi ZIP/annotation, tửsố hoặc kếtquả toànmục B6: partial472–479 vẫn chưa chốt. QC Hold/Hold, phiếu20pass kỹthuật/1fail/33chưa chốt.
 
 Chạy lại pytest:124passed,1skipped; rehearsaloffline:PASS, giữ nguyên WIP log. Reproduce bảnđónggói:PASS. Tag day21-submission giữ nguyên, không force hoặc sửa bản đã nộp.
+
+## Xác nhận partial c3 và CVAT C/D — 08/12/2026
+
+Người dùng xác nhận B đã kiểm kỹ partial c3 frame472–479: hợp lệ, giữ8frame pending, không tính positive. ReviewLog11fixed/2hợp lệ/12unresolved; B6c3 có đủ đối chiếu metadata và xác nhận B về gaze/partial, chốt pass phạm vi mục này; phiếu21pass có căn cứ/1fail/32chưa chốt, không ký toànphiếu hoặc tự tạo thời gian. CVAT C/D Community2.74.1 như B, theo xác nhận trực tiếp của người dùng.
+
+Theo yêu cầu không tiếp tục xử lý Before/Landmarkc3; giữ unresolved/hạn chế, không xóa hoặc đổi thành đúng. ZIP/annotation/normalized và tửsố không đổi. QC chạy lại Hold/Hold. Pytest124passed/1skipped; rehearsaloffline PASS, WIP log nguyênbyte; reproduce PASS. Không thay tag đã nộp.

@@ -51,15 +51,17 @@
   },
   "replay": "pass: packaged 14 ZIPs -> normalize/check/compare/qc; 5 After CSVs, Before/After CSV+JSON+HTML byte identical, normalized report/agreement equal after canonicalizing 4 public path fields",
   "qc_form": {
-    "pass_technical": 20,
-    "fail_technical": 1,
-    "pending": 33,
+    "pass_total": 21,
+    "technical_pass": 20,
+    "B6_C_pass_with_B_confirmation": 1,
+    "fail": 1,
+    "pending": 32,
     "reviewer_or_timestamp_fabricated": false
   },
   "review_log": {
-    "unresolved": 13,
+    "unresolved": 12,
     "fixed": 11,
-    "false_positive": 1
+    "false_positive": 2
   },
   "confirmed_before_landmarks": {
     "group": 140,
@@ -87,7 +89,7 @@
     },
     "phone_frame_denominator_c3": 480,
     "visibility_candidate_points_unconfirmed": 24,
-    "reopened_review_decisions": 3,
+    "reopened_review_decisions": 2,
     "annotation_zip_changes": "C State only, phone24frames fixed; Landmark checkpoint retained",
     "reviewer_signature_fabricated": false
   },
@@ -102,5 +104,19 @@
     "unknown_intervals_after": 9,
     "gaze_unknown_to_road_changes_confirmed_by_B": 15
   },
-  "scoped_review_confirmation": "Người dùng xác nhận B đã xem đủ c3 frame20 và30–43 (15frame), gaze=road/phone_event=false đúng theo video. Phạm vi này đã chốt, không yêu cầu kiểm lại; không suy toàn phiếu đã review."
+  "scoped_review_confirmation": "Người dùng xác nhận B đã xem đủ c3 frame20 và30–43 (15frame), gaze=road/phone_event=false đúng theo video. Phạm vi này đã chốt, không yêu cầu kiểm lại; không suy toàn phiếu đã review.",
+  "partial_C_review": {
+    "frames": "472..479",
+    "reviewer_code": "B",
+    "confirmation": "user-forwarded, checked carefully, valid partial",
+    "event_status": "pending",
+    "count_positive_in_F1": false
+  },
+  "cvat_versions": {
+    "A": "2.83.0",
+    "B": "Community2.74.1",
+    "C": "Community2.74.1",
+    "D": "Community2.74.1"
+  },
+  "no_further_review_requested": "Before decisions and C Landmark left as unresolved/known limitations at user request; not waived as correct"
 }
