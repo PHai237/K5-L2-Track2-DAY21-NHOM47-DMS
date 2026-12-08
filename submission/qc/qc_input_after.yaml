@@ -25,8 +25,8 @@ notes:
   C chưa đủ xác nhận.
 - Phone C Before20–43:false khi gaze unknown,24frame thuộc tính đã xác nhận sai. After21–29(9frame)phone
   unknown;20,30–43(15frame)gaze road/phonefalse,reason none/can_reviewfalse. Hếtmismatch
-  policy, gaze road còn cần video; không suy15stateBefore sai, không cộng24event.
-  Frame44 khôngđổi.
+  policy, 15frame gaze road đã được B xác nhận đúng; không suy15stateBefore sai, không
+  cộng24event. Frame44 khôngđổi.
 - 24point mắt After là tập cần kiểm cấp cụm, chưa xác nhận từngID, chưa cộng vào tử
   số. Môi20point và partial472–479 đã mở lại, chưa kết luận lỗi/hợp lệ; Landmark giữcheckpoint
   nên reason12/13 vàUIDc3r chưa sửa.
@@ -35,3 +35,7 @@ notes:
   gold.'
 - A/B đã xác nhận sửa/Save/export phạm vi cụ thể, không xác nhận review toànphiếu.
   Giữ reviewer/time trống. CVAT A2.83.0,BCommunity2.74.1,C/Dchưa xác nhận.
+- Người dùng xác nhận B đã xem đủ c3 frame20 và30–43 (15frame), gaze=road/phone_event=false
+  đúng theo video. Phạm vi này đã chốt, không yêu cầu kiểm lại; không suy toàn phiếu
+  đã review. Không tự tăng tử số lỗi Before hoặc chuyển toàn B6 thành pass; partial
+  vẫn chưa chốt.

@@ -12,7 +12,7 @@ Gói g03 được cấp cho lab; LaPa dùng học thuật/giảng dạy phi thư
 | Event | 6 | 5 | 2 |
 | Blocker / error / review | 0/16/8 | 0/0/4 | 0/0/1 |
 
-Theo quyết định sát hạn, After dùng **State C mới + Landmark checkpoint**. Frame 21–29 (9 frame) đổi phone_event false→unknown; frame 20, 30–43 (15 frame) đổi gaze unknown→road, reason blur→none và can_review true→false, giữ phone=false. Hai keyframe explicit mới; frame 44 road/false không đổi. Hết 24 mâu thuẫn policy, nhưng gaze=road vẫn cần xác minh bằng video; không coi là review xong.
+Theo quyết định sát hạn, After dùng **State C mới + Landmark checkpoint**. Frame 21–29 (9 frame) đổi phone_event false→unknown; frame 20, 30–43 (15 frame) đổi gaze unknown→road, reason blur→none và can_review true→false, giữ phone=false. Hai keyframe explicit mới; frame 44 road/false không đổi. Hết 24 mâu thuẫn policy, B đã kiểm đủ15frame này và xác nhận gaze=road/phone=false đúng qua người dùng; không suy toàn phiếu đã review.
 
 Landmark C mới chỉ có 556 điểm, thiếu 44 điểm mắt/môi và 5 MISSING_POINT_ID nên không nhận. Không tự bổ sung điểm hoặc sửa XML; giữ tệp bị loại local, không tính vào thống kê bài. Landmark checkpoint còn các vấn đề bên dưới. Before/Overlap giữ nguyên, không sửa CVAT/toolkit.
 
@@ -33,7 +33,7 @@ Agreement phần chung: **6/480=0.0125** frame bất đồng; **150/150 điểm*
 
 ## QC và hạn chế
 
-Review Log có **11 fixed, 1 false_positive c1, 13 unresolved** (10 Before cũ + 3 quyết định C mở lại). Phiếu 54 mục: **20 pass kỹ thuật, 1 fail A6 c3, 33 chưa chốt**, reviewer/time trống. B6 c3 hết mâu thuẫn policy phone nhưng còn partial và gaze cần video, không tự chuyển pass. A đã xem video/4 ảnh khi gán/kiểm/sửa nhưng không nhớ mức kiểm từng tiêu chí; B chỉ xác nhận group/UID/Save/export. Không suy thành review đầy đủ hoặc yêu cầu làm lại từ đầu sát hạn.
+Review Log có **11 fixed, 1 false_positive c1, 13 unresolved** (10 Before cũ + 3 quyết định C mở lại). Phiếu 54 mục: **20 pass kỹ thuật, 1 fail A6 c3, 33 chưa chốt**, reviewer/time trống. B6 c3 hết mâu thuẫn policy phone,15frame gaze đã được B xác nhận; còn partial cần video, không tự chuyển pass. A đã xem video/4 ảnh khi gán/kiểm/sửa nhưng không nhớ mức kiểm từng tiêu chí; B xác nhận group/UID/Save/export và 15 frame gaze c3; chưa xác nhận toàn phiếu. Không suy thành review đầy đủ hoặc yêu cầu làm lại từ đầu sát hạn.
 
 | Lỗi đã xác nhận / phạm vi kiểm kỹ thuật | Before | After |
 |---|---:|---:|

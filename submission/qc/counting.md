@@ -10,7 +10,7 @@ Ledger error_units.csv có166 đơn vị:158 point (156 group+2 reason A),6 stat
 
 Hai flag conflict/duration c1 cùng lỗi biên event479→466, chỉ1 event lỗi: Before1/6, After0/5. Event C125–139 dưới16frame chưa có xác nhận đầy đủ. Partial c1 hợp lệ, partial c3 mở lại; giữ pending, không tính positive trong F1, không tự tính lỗi.
 
-Before c3 20–43 có24/480 frame gaze unknown/phone false được C xác nhận sai policy. State mới:21–29(9frame) phone unknown;20,30–43(15frame) gaze road/phonefalse, reason none/can_reviewfalse. Hết24 mismatch policy, frame44 không đổi. Cần video để chốt gaze road, không suy15 state Before sai hoặc dựng24 event. Tầng event interval6/5 không đo đầy đủ thuộc tính unknown theo frame; ghi riêng giới hạn này, không báo accuracy.
+Before c3 20–43 có24/480 frame gaze unknown/phone false được C xác nhận sai policy. State mới:21–29(9frame) phone unknown;20,30–43(15frame) gaze road/phonefalse, reason none/can_reviewfalse. Hết24 mismatch policy, frame44 không đổi. B đã kiểm đủ15frame gaze road và xác nhận đúng, không suy15 state Before sai hoặc dựng24 event. Tầng event interval6/5 không đo đầy đủ thuộc tính unknown theo frame; ghi riêng giới hạn này, không báo accuracy.
 
 Landmark C mới thiếu44 điểm (8+16mắt,20môi), tổng556 và5missing, đã bị loại theo lựa chọn người dùng. Bản nộp dùng600 điểm Landmark checkpoint, nên không cộng44 lỗi bản bị loại vào tử số bản nộp. State C mới được nhận, Before/Overlap không thay.
 

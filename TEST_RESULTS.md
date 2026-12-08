@@ -327,3 +327,9 @@ Người dùng chọn State C mới + Landmark checkpoint. Landmark mới thiế
 - QC Hold/Hold; Before142/600point,0/1440state,1/6event; After0/600,0/1440,0/5. 24point mắt còn làứngviên, không cộng tửsố;9phone+15gaze thayđổi không suy thành15lỗi stateBefore hoặc24event.
 - Chạy thực tế:pytest **124passed,1skipped**; preflight **24checks,0FAIL,0WARN**; rehearsaloffline **PASS**, giữbyte WIP log. Sanitizer **14clean,need_cleanup=0,errors=0**. Reproduce bảnđónggói **PASS**:inventory/CRC/metadata/normalized/reportCSV+JSON+HTML/agreement/QC.
 - KiểmZIP/HTML và text public không thông tin cá nhân/credentials/privatepath/media; đốichiếuXML ngoài metadata cho phép và bảngannotation khớpnguồn. Backup/cácZIPbịloại giữ .local/ignored. Lỗi annotation,flagreview,mụcQC thiếu xácnhận được ghi riêng; không épRelease, không nộpLMS thaynhóm.
+
+## Bổ sung xác nhận B về 15 frame gaze c3 — 08/12/2026
+
+Người dùng xác nhận B đã kiểm đủ frame20 và30–43, gaze=road/phone=false đúng. Đã bỏ hạn chế yêu cầu kiểm lại15frame này trong README/report/form và ledger; scoped_review_confirmations.csv ghi mãB, không tự tạo ngày kiểm hoặc ký toànphiếu. Không đổi ZIP/annotation, tửsố hoặc kếtquả toànmục B6: partial472–479 vẫn chưa chốt. QC Hold/Hold, phiếu20pass kỹthuật/1fail/33chưa chốt.
+
+Chạy lại pytest:124passed,1skipped; rehearsaloffline:PASS, giữ nguyên WIP log. Reproduce bảnđónggói:PASS. Tag day21-submission giữ nguyên, không force hoặc sửa bản đã nộp.

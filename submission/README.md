@@ -66,7 +66,7 @@ Before có **140 điểm group** (100 A + 40 B), nay cộng **2 điểm c1r thi�
 
 ## Bộ chốt sát hạn
 
-Nhóm chọn **State C mới + Landmark checkpoint**. State mới: frame21–29 (9frame) đổi phone false→unknown; frame20,30–43 (15frame) đổi gaze unknown→road, reason blur→none, can_review true→false và giữ phone=false. Hai keyframe explicit mới; frame44 không đổi. Hết24 mâu thuẫn policy, gaze road còn cần video; không tuyên bố review xong. Unknown.csv tăng8→9đoạn; vẫn1440 states/600 points/12 faces/5 events.
+Nhóm chọn **State C mới + Landmark checkpoint**. State mới: frame21–29 (9frame) đổi phone false→unknown; frame20,30–43 (15frame) đổi gaze unknown→road, reason blur→none, can_review true→false và giữ phone=false. Hai keyframe explicit mới; frame44 không đổi. Hết24 mâu thuẫn policy, 15frame gaze road đã được B xác nhận đúng; không tuyên bố review xong. Unknown.csv tăng8→9đoạn; vẫn1440 states/600 points/12 faces/5 events.
 
 Landmark C mới không nhận vì chỉ556/600 điểm và5 MISSING_POINT_ID. Dùng Landmark checkpoint đủđiểm theo lựa chọn người dùng; không lấy sửa trong ZIP bịloại để nói bảnnộp đãsửa. Các vấnđề mắt/môi/reason/UIDc3r vẫn ghi còn thiếu. Before/Overlap giữ nguyên. Xem qc/export_selection.md.
 

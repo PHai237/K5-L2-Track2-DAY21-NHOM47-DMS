@@ -1,3 +1,3 @@
 stage,clip_id,task_frames,frame_n,gaze,phone_event,expected,review_reason,can_review,evidence,status
 before,g03-c3,20..43,24,unknown,false,unknown,blur,true,states.csv + expected_event_attr; XML/CSV hashes checked,confirmed_C_before
-after,g03-c3,20..43,24,"21..29 unknown;20,30..43 road","21..29 unknown;20,30..43 false",match current gaze policy,21..29 blur;others none,21..29 true;others false,"State C mới:9phone unknown +15gaze road; metadata policy khớp, gaze road còn cần video",policy_resolved_visual_gaze_review_pending
+after,g03-c3,20..43,24,"21..29 unknown;20,30..43 road","21..29 unknown;20,30..43 false",match current gaze policy,21..29 blur;others none,21..29 true;others false,"Người dùng xác nhận B đã xem đủ c3 frame20 và30–43 (15frame), gaze=road/phone_event=false đúng theo video. Phạm vi này đã chốt, không yêu cầu kiểm lại; không suy toàn phiếu đã review.",policy_resolved_gaze15_confirmed_B

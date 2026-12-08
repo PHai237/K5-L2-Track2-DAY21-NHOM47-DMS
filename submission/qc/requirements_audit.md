@@ -18,7 +18,7 @@ Không tự chấm điểm; trạng thái dưới đây tách bằng chứng k�
 | §5.1 E1–E7 thực hành UI | Export chứng minh cấu trúc một số thao tác; không có căn cứ xác nhận từng thành viên đã thực hiện đủ UI exploration; không tự tạo log thao tác |
 | Rubric nguồn/trace 10 | Đã kiểm kỹ thuật/phạm vi quyền; không suy quyền thương mại hoặc phát lại media |
 | Rubric landmark 30 | Topology/ID/group After đạt kiểm kỹ thuật; C thiếu reason, UID còn sai mẫu; visibility/vị trí/ca khó cần người |
-| Rubric state/event 25 | Đủ coverage/enum; Phone metadata đã khớp bằng9unknown+15gaze road; gaze/video và review Before còn thiếu; biên/thiếu-thừa thực cần xem video |
+| Rubric state/event 25 | Đủ coverage/enum; Phone metadata đã khớp bằng9unknown+15gaze road; 15frame gaze đã được B xác nhận; partial và review Before còn thiếu; biên/thiếu-thừa thực cần xem video |
 | Rubric QC 25 | Độc lập/phân xử/mẫu số có căn cứ; không coi flag biến mất hay agreement là accuracy; review chưa xong |
 | Rubric báo cáo/tái lập 10 | Có lệnh/phiên bản/toolkit/guideline/đóng góp; app CVAT C/D còn thiếu; không tự dự đoán điểm |
 | Bonus | Không làm/không yêu cầu điểm bonus |
@@ -27,4 +27,4 @@ Không tự chấm điểm; trạng thái dưới đây tách bằng chứng k�
 
 BLOCKERS.md là trạng thái toolkit/demo upstream, không dùng việc demo resolved để xác nhận QC nhóm hoặc LIVE_READY. Không sửa toolkit, không truy cập gold hay liên hệ CVAT trong lượt checkpoint.
 
-Bộ chốt: State C mới + Landmark checkpoint; bỏ Landmark mới556 điểm. After đủ600 điểm/9đoạn unknown/4review/0error. Phone hếtmismatch bằng9unknown+15gaze road, còn cần video. Phiếu20pass kỹthuật/1fail/33chưa chốt. Không cộng44điểm thiếu của bản bị loại vào bản nộp.
+Bộ chốt: State C mới + Landmark checkpoint; bỏ Landmark mới556 điểm. After đủ600 điểm/9đoạn unknown/4review/0error. Phone hếtmismatch bằng9unknown+15gaze road, 15frame gaze đã được B xác nhận đúng. Phiếu20pass kỹthuật/1fail/33chưa chốt. Không cộng44điểm thiếu của bản bị loại vào bản nộp.

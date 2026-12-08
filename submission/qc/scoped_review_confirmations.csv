@@ -1,0 +1,2 @@
+clip_id,frames,frame_n,fields,reviewer_code,decision,confirmation_source,reviewed_at,evidence_ref,scope_note
+g03-c3,20;30..43,15,gaze=road;phone_event=false,B,confirmed_correct,Người dùng xác nhận trong hội thoại,,normalized/states.csv; source ZIP in qc/source_zip_sha256.json,Chỉ15frame này; không ký toàn QC Form

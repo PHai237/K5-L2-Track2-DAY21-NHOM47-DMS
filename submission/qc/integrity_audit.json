@@ -83,7 +83,7 @@
     "phone_attribute_errors_per_stage": {
       "before_confirmed_policy": 24,
       "after_policy_mismatches": 0,
-      "after_gaze_road_frames_needing_video": 15
+      "after_gaze_road_frames_confirmed_by_B": 15
     },
     "phone_frame_denominator_c3": 480,
     "visibility_candidate_points_unconfirmed": 24,
@@ -97,9 +97,10 @@
     "rejected_missing_points": 44,
     "retained_C_landmark": "checkpoint, 600 total points",
     "phone_unknown_changes": 9,
-    "gaze_unknown_to_road_changes_pending_visual_review": 15,
     "policy_mismatches_resolved": 24,
     "frame44_unchanged": true,
-    "unknown_intervals_after": 9
-  }
+    "unknown_intervals_after": 9,
+    "gaze_unknown_to_road_changes_confirmed_by_B": 15
+  },
+  "scoped_review_confirmation": "Người dùng xác nhận B đã xem đủ c3 frame20 và30–43 (15frame), gaze=road/phone_event=false đúng theo video. Phạm vi này đã chốt, không yêu cầu kiểm lại; không suy toàn phiếu đã review."
 }
